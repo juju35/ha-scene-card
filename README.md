@@ -1,5 +1,6 @@
 # ha-scene-card
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![HACS Validation](https://github.com/juju35/ha-scene-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-scene-card/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-scene-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-scene-card/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-scene-card)](https://github.com/juju35/ha-scene-card/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-scene-card/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-scene-card/main/images/icon.svg" alt="Scene Card" width="120"></p>
 
@@ -75,6 +77,7 @@ The cards use Home Assistant's scene and script entities and services (`scene.tu
 
 Home Assistant 2024.8 or later, with at least one scene or script.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
@@ -102,6 +105,7 @@ The Marketplace adds the resource `/local/community/ha-scene-card/scene-card.js`
    - URL: `/local/scene-card.js`
    - Type: **JavaScript Module**
 4. Clear your browser cache and refresh
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
