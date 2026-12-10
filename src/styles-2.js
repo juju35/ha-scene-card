@@ -19,11 +19,13 @@ export const SCENE_STYLE = `
   .a-moon { fill: #ffd54f; opacity: .9; } .a-moon2 { fill: #ffd54f; opacity: .25; }
   .hero-art.off svg { filter: grayscale(1); opacity: .45; }
   .hero-art.off .a-light { display: none; }
-  .areas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+  .areas { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
   .areas::-webkit-scrollbar { display: none; }
-  .area { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 14px; cursor: pointer; color: var(--primary-text-color); white-space: nowrap; flex: none;
-          border: none; background: var(--secondary-background-color, rgba(127,127,127,.12)); }
-  .area.on { color: var(--sc-accent-text); background: color-mix(in srgb, var(--sc-accent) 15%, transparent); font-weight: 500; }
+  /* The area filter reads as tabs (ha-* charter): grey text without a frame, the picked one underlined in the accent. */
+  .area { font: inherit; font-size: 13px; font-weight: 500; padding: 4px 0 3px; cursor: pointer; color: var(--secondary-text-color); white-space: nowrap; flex: none;
+          border: none; border-bottom: 2px solid transparent; background: transparent; }
+  .area:hover { color: var(--primary-text-color); }
+  .area.on { color: var(--primary-text-color); border-bottom-color: var(--sc-accent); }
   .area:focus-visible { outline: 2px solid var(--primary-color, var(--sc-accent)); outline-offset: 1px; }
   .tiles { --cols: 3; }
   button.tile { all: unset; position: relative; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 8px;
@@ -53,8 +55,10 @@ export const SCENE_STYLE = `
   .row-text.clickable { cursor: pointer; }
   .mini .mini-art { width: 84px; flex: none; } .mini .mini-art svg { width: 100%; height: auto; display: block; }
   .mini .picks { display: flex; gap: 6px; flex: none; }
-  .mini .btn.round { --t: var(--c, var(--sc-accent)); background: color-mix(in srgb, var(--t) 16%, transparent); }
-  .mini .btn.round.on { box-shadow: inset 0 0 0 2px var(--t); }
+  /* The mini card's scene buttons: the outline of every button, the scene's color for its icon; the active scene's outline in its color. */
+  .mini .btn.round { --t: var(--c, var(--sc-accent)); }
+  .mini .btn.round:not(:disabled):hover { background: color-mix(in srgb, var(--t) 8%, transparent); border-color: color-mix(in srgb, var(--t) 40%, transparent); }
+  .mini .btn.round.on { border-color: color-mix(in srgb, var(--t) 60%, transparent); }
   .mini .btn.round .icon, .mini .btn.round ha-icon { color: color-mix(in srgb, var(--t) 70%, var(--primary-text-color)); --mdc-icon-size: 20px; }
   @container (max-width: 340px) {
     .tiles { --cols: 2; }
