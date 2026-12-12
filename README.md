@@ -44,7 +44,7 @@ Every scene and script of Home Assistant is shown when nothing is configured (ex
 - The **active scene** highlighted, with a tick: the last scene activated on its lights while none of them changed since (a Hue smart scene says it itself)
 - When each scene was **last activated** (*3 hr. ago*, *yesterday*, *Never*)
 - **Scripts** as rows: *Running* (a ring turns round the icon) with a **Stop** button, else the last run and a **Run** button
-- **Area filter**: chips with the areas of the scenes and scripts shown, to keep one area
+- **Area filter**: tabs with the areas of the scenes and scripts shown, to keep one area
 - Icons from Home Assistant or the card, else from the name (a film for *Movie*, cutlery for *Dinner*, a moon for *Good night*…) in a color of their own
 - **Illustrated header** (90 px, full and mini card): a living room drawn on the right — window on the sky, floor lamp and the card's sofa under its lamp, on a parquet strip — lit and gently breathing while a scene is active, greyed with the lamps off otherwise; night picture with a dark theme, day picture with a light theme, forced with `illustration_theme`; `illustration: false` keeps the classic header
 - Header icon in a round badge whose color is the status (accent with a scene active or a script running, grey at rest, red when everything is unavailable), the active scene in the subtitle and a status chip when a script runs
@@ -183,7 +183,7 @@ zoom: true
 | `area` | both | All | Area or areas: only their scenes and scripts |
 | `show_scenes` | full | `true` | Scenes section |
 | `show_scripts` | full | `true` | Scripts section |
-| `show_area_filter` | full | `true` | Area chips (with two areas at least) |
+| `show_area_filter` | full | `true` | Area tabs (with two areas at least) |
 | `show_last` | full | `true` | When each scene was last activated and each script last run |
 | `mini_count` | mini | `3` | How many scenes the mini card shows as buttons (0 to 6); they follow the area picked in the expanded view |
 | `collapsed` | both | `[]` | Sections folded by default: `scenes`, `scripts`. Click a section title (or Tab to it and press Enter or Space) to fold or unfold it |
@@ -214,7 +214,7 @@ Every scene and script, the movie scene active and a script running:
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-scene-card/main/screenshots/card.png" alt="scene card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-scene-card/main/screenshots/card-dark.png" alt="scene card dark" width="400"> |
 
-The living room only, from the area chips:
+The living room only, from the area tabs:
 
 | Light | Dark |
 |---|---|
