@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // Card base
 // ---------------------------------------------------------------------------
+import { fitScene } from "./scene.js";
 import { ICONS, asList, clamp, esc, fmtCountdown, intlLocale, moreInfo, stateIds, svgIcon, t, textWidth } from "./helpers.js";
 import { BASE_STYLE, CONFIRM_GUARD_MS, DIALOG_STYLE, FOCUS_SELECTOR, focusKey, isOutside, watchOutside } from "./styles.js";
 
@@ -459,6 +460,7 @@ export class CardBase extends HTMLElement {
       const tall = box && (r.bottom > floor + 0.5 || r.top < box.top - 0.5);
       if (tall || pill > r.width + 0.5) t.classList.add("pill-dot");
     }
+    fitScene(this.shadowRoot, ".titles :is(.name, .sub, .chip)", 0.44);
   }
 
 }

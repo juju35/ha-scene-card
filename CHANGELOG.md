@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 - 2026-12-22
+
+### Features
+- The room of the illustrated header takes the mood of the active scene, read from its name in the card's languages: a film night (screen, speakers, seats and a pink light strip), a morning (wide window, sun coming in, a hot cup), or the lit living room for any other scene. At rest the living room is grey with its lamps off, as before.
+- The living room is redrawn around the card's sofa and lamps: a larger window on hills and clouds, a plant, a picture.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.2.9 - 2026-12-10
 
 ### Fixes
