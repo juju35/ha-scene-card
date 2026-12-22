@@ -85,9 +85,9 @@ export const SCENE_STYLE = `
 `;
 
 // ---------------------------------------------------------------------------
-// The illustrated header: a living room on the right of a 90 px banner (wall, window on the sky, floor lamp and the
-// card's own sofa-and-lamp drawing standing on a 10 px parquet strip edge to edge). The left of the banner is plain
-// wall: the icon, the title and the subtitle sit there.
+// The illustrated header: a room on the right of a 90 px banner (scene.js), standing on a 10 px parquet strip edge to
+// edge, in the mood of the active scene. The left of the banner is plain wall: the icon, the title and the subtitle sit
+// there.
 // ---------------------------------------------------------------------------
 
 // Night picture: forced by illustration_theme, else Home Assistant's dark mode alone (a light theme keeps the day
@@ -99,59 +99,30 @@ export const isNight = (hass, config) => {
   return !!hass?.themes?.darkMode;
 };
 
-// Stars seen through the window at night (x, y, radius).
-export const SC_STARS = [
-  [69, 17, 0.55],
-  [76, 30, 0.45],
-  [84, 15, 0.5],
-  [87, 34, 0.4],
-  [70, 37, 0.45],
-];
-
-// The room, 200 × 80 (the floor is the strip under it). `uid` keeps each card's gradient ids apart on a page.
-export const sceneSvg = (uid) => {
-  const stars = SC_STARS.map(([x, y, r], i) => `<circle class="sc-star${i % 2 ? " tw" : ""}" cx="${x}" cy="${y}" r="${r}"/>`).join("");
-  // The card's drawing (120 × 100, sofa legs down to y 90): 76 px high, its legs on the floor.
-  const art = ART.replace("<svg ", '<svg class="sc-art" x="108" y="11.6" width="91.2" height="76" ');
-  return `<svg class="sc-scene" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-    <defs><radialGradient id="sc-glow-${uid}"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
-    <rect class="sc-skirting" x="0" y="77.4" width="200" height="2.6"/>
-    <g class="sc-window" transform="translate(-16 0)">
-      <rect class="sc-sky" x="64" y="11" width="28" height="30" rx="1.5"/>
-      <g class="sc-day"><circle class="sc-sun" cx="84" cy="20" r="3.4"/><path class="sc-cloud" d="M67 31a2.4 2.4 0 0 1 3.6-2 3 3 0 0 1 5.6.8 1.8 1.8 0 0 1 .3 3.6H68.4a1.8 1.8 0 0 1-1.4-2.4Z"/></g>
-      <g class="sc-night">${stars}<path class="sc-moon" d="M83 16.4a3.6 3.6 0 1 0 3.2 5.4 2.9 2.9 0 1 1-3.2-5.4Z"/></g>
-      <rect class="sc-frame" x="64" y="11" width="28" height="30" rx="1.5"/><path class="sc-bar" d="M78 11V41M64 26H92"/>
-      <rect class="sc-sill" x="61.5" y="41" width="33" height="2.2" rx="1"/>
-      <path class="sc-curtain" d="M58 9h7v36q-4 1-7 0Z"/><path class="sc-curtain" d="M91 9h7v36q-3 1-7 0Z"/><rect class="sc-rod" x="55" y="7.6" width="46" height="1.6" rx=".8"/>
-    </g>
-    <g class="sc-floorlamp" transform="translate(-12 0)">
-      <circle class="sc-halo" cx="113" cy="40" r="15" fill="url(#sc-glow-${uid})"/>
-      <path class="sc-lamplight" d="M107.6 45h10.8l7 32h-24.8Z"/>
-      <rect class="sc-pole" x="112.3" y="44" width="1.4" height="34"/><ellipse class="sc-pole" cx="113" cy="79" rx="5" ry="1.2"/>
-      <path class="sc-shade" d="M108.4 35h9.2l2.6 10h-14.4Z"/>
-    </g>
-    ${art}
-  </svg>`;
-};
-
 export const BANNER_STYLE = `
-  .banner { position: relative; overflow: hidden; height: 90px; color: #2a2522; background: #f4ede3; }
-  .banner.night { color: #fff; background: #2a2f3d; }
-  .sc-scene { position: absolute; right: 0; bottom: 10px; height: 80px; width: min(200px, 62%); }
+  .banner { position: relative; overflow: hidden; height: 90px; color: #2a2522; background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.85)) 0 calc(100% - 10px) / 100% 6px no-repeat, linear-gradient(#f3f0ea, #dedad2); }
+  .banner.on { background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.85)) 0 calc(100% - 10px) / 100% 6px no-repeat, linear-gradient(#f3ecfd, #dccdf5); }
+  .banner.on.m-morning { background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.85)) 0 calc(100% - 10px) / 100% 6px no-repeat, linear-gradient(#fff4dc, #ffe0ae); }
+  .banner.on.m-cinema { background: linear-gradient(#e6dcfb, #b9a3ec); }
+  .banner.night { color: #fff; background: linear-gradient(rgba(63,70,86,.8), rgba(63,70,86,.8)) 0 calc(100% - 10px) / 100% 6px no-repeat, linear-gradient(#262b33, #353c47); }
+  .banner.night.on { background: linear-gradient(rgba(63,70,86,.8), rgba(63,70,86,.8)) 0 calc(100% - 10px) / 100% 6px no-repeat, linear-gradient(#241d3d, #35295c); }
+  .banner.night.on.m-morning { background: linear-gradient(rgba(63,70,86,.8), rgba(63,70,86,.8)) 0 calc(100% - 10px) / 100% 6px no-repeat, linear-gradient(#3a3226, #524634); }
+  .banner.night.on.m-cinema { background: linear-gradient(#1d1538, #2d2154); }
+  .sc-scene { position: absolute; right: 0; bottom: 10px; height: 80px; width: min(230px, 71.3%);
+              -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); }
   /* The floor: a parquet strip edge to edge under the whole banner. */
   .sc-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
                background: repeating-linear-gradient(90deg, #c99a6b 0 38px, #b98a5c 38px 40px); box-shadow: inset 0 2px 0 #a97c50; }
   .night .sc-ground { background: repeating-linear-gradient(90deg, #4a3a2c 0 38px, #3e3024 38px 40px); box-shadow: inset 0 2px 0 #5c4836; }
-  .sc-skirting { fill: #e6d9c6; } .night .sc-skirting { fill: #353b4b; }
-  .sc-sky { fill: #bfe0f7; } .night .sc-sky { fill: #1b2f52; }
-  .sc-frame { fill: none; stroke: #fff; stroke-width: 1.6; } .night .sc-frame { stroke: #4a5568; }
-  .sc-bar { stroke: #fff; stroke-width: 1; } .night .sc-bar { stroke: #4a5568; }
-  .sc-sill { fill: #fff; } .night .sc-sill { fill: #4a5568; }
+  .m-cinema .sc-ground { background: repeating-linear-gradient(90deg, #8f6a9a 0 38px, #7f5b8a 38px 40px); box-shadow: inset 0 2px 0 #75527f; }
+  .night.m-cinema .sc-ground { background: repeating-linear-gradient(90deg, #3b2a4a 0 38px, #32233f 38px 40px); box-shadow: inset 0 2px 0 #4c3860; }
   .sc-curtain { fill: color-mix(in srgb, #7e57c2 30%, #f4ede3); } .night .sc-curtain { fill: color-mix(in srgb, #7e57c2 35%, #2a2f3d); }
-  .sc-rod { fill: #b98a5c; } .night .sc-rod { fill: #5c4836; }
-  .sc-night, .night .sc-day { display: none; } .night .sc-night { display: inline; }
-  .sc-sun { fill: #ffd65a; } .sc-cloud { fill: #fff; opacity: .9; animation: sc-drift 6s ease-in-out infinite alternate; }
-  .sc-star { fill: #fff; } .sc-star.tw { animation: sc-twinkle 3s ease-in-out infinite alternate; } .sc-moon { fill: #f3eed2; }
+  .m-morning .sc-curtain { fill: #ffe0a0; } .night.m-morning .sc-curtain { fill: #8a7440; }
+  .banner:not(.on) .sc-curtain { fill: #cfcac0; } .night:not(.on) .sc-curtain { fill: #4a515d; }
+  .sc-cloud { animation: sc-drift 6s ease-in-out infinite alternate; }
+  .sc-strip, .sc-filmsun { animation: sc-shine 3.6s ease-in-out infinite alternate; }
+  .sc-steam { animation: sc-twinkle 2.4s ease-in-out infinite alternate; }
+  .sc-star { fill: #fff; } .sc-star.tw { animation: sc-twinkle 3s ease-in-out infinite alternate; }
   .sc-pole { fill: #8a8f98; } .night .sc-pole { fill: #6b7280; }
   .sc-shade { fill: #e8e0d0; } .night .sc-shade { fill: #8c8578; }
   .sc-lamplight, .sc-halo { opacity: 0; transition: opacity .4s ease; }
@@ -163,8 +134,7 @@ export const BANNER_STYLE = `
   /* No scene on: the room is greyed and its lamps are off, as the hero's drawing. */
   .banner:not(.on) .sc-art { filter: grayscale(1); opacity: .5; } .banner:not(.on) .sc-art .a-light { display: none; }
   .night:not(.on) .sc-art { opacity: .4; }
-  /* The icon (40 px), the title and the subtitle, on the wall at the left (over the scene's empty left edge, never its
-     window). */
+  /* The icon (40 px), the title and the subtitle, on the wall at the left (the room fades in after them, see fitScene). */
   .htext { position: absolute; left: 12px; top: 6px; bottom: 16px; right: calc(min(200px, 62%) - 8px); display: flex; align-items: center; gap: 10px; min-width: 0; }
   .banner .type-icon { background: rgba(255,255,255,.62); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc-tint) 22%, transparent); }
   .banner.night .type-icon { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
@@ -199,6 +169,7 @@ export const BANNER_STYLE = `
   .banner.night .zoom { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
   .banner.night .zoom:hover { background: rgba(255,255,255,.22); color: #fff; }
   .banner + .content { padding-top: 12px; }
+  @keyframes sc-shine { from { opacity: .7; } to { opacity: 1; } }
   @keyframes sc-breathe { from { opacity: .4; } to { opacity: .75; } }
   @keyframes sc-twinkle { from { opacity: .3; } to { opacity: 1; } }
   @keyframes sc-drift { to { transform: translateX(2px); } }

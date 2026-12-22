@@ -197,7 +197,7 @@ test("nothing active: the hero says so, once", async () => {
 
 test("illustrated header: lit with a scene on, night by option, unique ids per card", async () => {
   const a = await mount({});
-  assert.match(a.html(), /class="banner on"/);
+  assert.match(a.html(), /class="banner on m-cinema"/);
   // The status pill right after the title: the script running (it wins over the active scene, then named with
   // "active" in the subtitle); with the scripts hidden, "Active" and the scene's name alone under it.
   assert.match(a.html(), /<div class="trow"><div class="name">Scenes<\/div><span class="chip accent clickable"[^>]*><span class="dot"><\/span><span class="chip-text">Running</);
@@ -211,7 +211,7 @@ test("illustrated header: lit with a scene on, night by option, unique ids per c
   assert.match(a.html(), /type-icon accent/);
   assert.match(a.html(), /class="sc-ground"/);
   const b = await mount({ illustration_theme: "night" });
-  assert.match(b.html(), /class="banner night on"/);
+  assert.match(b.html(), /class="banner night on m-cinema"/);
   const ids = (h) => h.match(/id="sc-glow-\d+"/)[0];
   assert.notEqual(ids(a.html()), ids(b.html()));
   const day = await mount({ illustration_theme: "day" });

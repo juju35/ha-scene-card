@@ -6,7 +6,8 @@ import { ICONS, clamp, esc, fmtRelative, moreInfo, parseTime, svgIcon } from "./
 import { BASE_STYLE, MINI_STYLE, ring } from "./styles.js";
 import { CardBase, withMini } from "./card-base.js";
 import { TINTS, activatedAt, activeScenes, luminance, resolve } from "./discovery-active-scene.js";
-import { ART, BANNER_STYLE, SCENE_STYLE, isNight, sceneSvg } from "./styles-2.js";
+import { ART, BANNER_STYLE, SCENE_STYLE, isNight } from "./styles-2.js";
+import { sceneMood, sceneSvg } from "./scene.js";
 
 export let _scUid = 0;
 
@@ -208,8 +209,10 @@ export class SceneCard extends CardBase {
     const chip = `<span class="chip ${pill.cls}${pill.entity ? " clickable" : ""}"${moreInfo(pill.entity)} title="${esc(pill.text)}" aria-label="${esc(
       pill.text,
     )}"><span class="dot"></span><span class="chip-text">${esc(pill.text)}</span></span>`;
-    const banner = `banner${isNight(this._hass, this._config) ? " night" : ""}${sum.on.length ? " on" : ""}`;
-    return `<div class="${banner}">${sceneSvg(this._uid)}<div class="sc-ground" aria-hidden="true"></div>
+    const night = isNight(this._hass, this._config);
+    const mood = sceneMood(sum.on.map((x) => x.name));
+    const banner = `banner${night ? " night" : ""}${sum.on.length ? " on" : ""}${mood ? ` m-${mood}` : ""}`;
+    return `<div class="${banner}">${sceneSvg(this._uid, mood, night)}<div class="sc-ground" aria-hidden="true"></div>
       <div class="htext"><div class="type-icon ${cls}">${svgIcon(ICONS.palette)}</div><div class="titles"><div class="trow"><div class="name">${esc(title)}</div>${chip}</div>${
         text ? `<div class="sub" title="${esc(text)}">${esc(text)}</div>` : ""
       }</div></div>${this._zoomButton()}</div>`;

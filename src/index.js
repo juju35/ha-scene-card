@@ -10,5 +10,6 @@ import "./visual-editors.js";
 import "./register.js";
 import "./discovery-active-scene.js";
 import "./styles-2.js";
+import "./scene.js";
 import "./cards.js";
 import "./visual-editors-2.js";
