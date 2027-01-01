@@ -37,6 +37,7 @@ export default {
   title: "Název (volitelné)",
   language: "Jazyk",
   lang_auto: "Automaticky",
+  animations: "Animace",
   illustration: "Animovaná ilustrace",
   illustration_theme: "Motiv ilustrace",
   theme_auto: "Automaticky (podle motivu)",

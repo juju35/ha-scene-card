@@ -37,6 +37,7 @@ export default {
   title: "Virsraksts (neobligāts)",
   language: "Valoda",
   lang_auto: "Automātiski",
+  animations: "Animācijas",
   illustration: "Animēta ilustrācija",
   illustration_theme: "Ilustrācijas motīvs",
   theme_auto: "Automātiski (seko tēmai)",
