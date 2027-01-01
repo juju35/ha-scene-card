@@ -37,6 +37,7 @@ export default {
   title: "Titel (valfri)",
   language: "Språk",
   lang_auto: "Automatiskt",
+  animations: "Animationer",
   illustration: "Animerad illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatiskt (följer temat)",

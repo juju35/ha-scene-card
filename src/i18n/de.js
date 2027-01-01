@@ -37,6 +37,7 @@ export default {
   title: "Titel (optional)",
   language: "Sprache",
   lang_auto: "Automatisch",
+  animations: "Animationen",
   illustration: "Animierte Illustration",
   illustration_theme: "Thema der Illustration",
   theme_auto: "Automatisch (folgt dem Thema)",

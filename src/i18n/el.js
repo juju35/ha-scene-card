@@ -37,6 +37,7 @@ export default {
   title: "Τίτλος (προαιρετικό)",
   language: "Γλώσσα",
   lang_auto: "Αυτόματα",
+  animations: "Κινούμενα σχέδια",
   illustration: "Κινούμενη εικονογράφηση",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο (ακολουθεί το θέμα)",
